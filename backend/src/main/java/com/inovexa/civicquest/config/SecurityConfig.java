@@ -36,7 +36,7 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/auth/**", "/public/**").permitAll()
+                .requestMatchers("/auth/**", "/public/**", "/actuator/**").permitAll()
                 // Scoped Role API Namespaces
                 .requestMatchers("/user/**").hasRole("USER")
                 .requestMatchers("/ngo/**").hasRole("NGO")
