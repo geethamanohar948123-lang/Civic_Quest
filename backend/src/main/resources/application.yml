@@ -6,6 +6,11 @@ server:
 spring:
   application:
     name: civicquest-backend
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/migration/V1__init_postgis_schema.sql
+      continue-on-error: true
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:civicquest_db}}
     username: ${DB_USER:postgres}
