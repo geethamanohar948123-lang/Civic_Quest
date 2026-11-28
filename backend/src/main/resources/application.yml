@@ -1,0 +1,38 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: civicquest-backend
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:civicquest_db}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgrespassword}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.spatial.dialect.postgis.PostgisPG95Dialect
+        format_sql: true
+    show-sql: false
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+app:
+  jwt:
+    secret: 9a6f8b3c1d4e2f5a8b7c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a
+    expiration-ms: 86400000 # 24 hours
+  sla:
+    ngo-verification-hours: 24
+    municipal-resolution-hours: 48
+    geofence-tolerance-meters: 50.0
+    ngo-nearby-radius-meters: 5000.0
+  ai:
+    openai-api-key: ${OPENAI_API_KEY:mock-key}
+    vision-endpoint: https://api.openai.com/v1/chat/completions
