@@ -8,7 +8,8 @@ import {
   Inbox, 
   AlertTriangle, 
   Layers,
-  ShieldCheck
+  ShieldCheck,
+  History
 } from 'lucide-react';
 
 export default function MunicipalPortalLayout({ children }: { children: React.ReactNode }) {
@@ -36,6 +37,7 @@ export default function MunicipalPortalLayout({ children }: { children: React.Re
   const navItems = [
     { label: 'Command', fullLabel: 'Authority Command', href: '/municipal/dashboard', icon: Layers },
     { label: 'Verified Inbox', fullLabel: 'Verified Issues Inbox', href: '/municipal/inbox', icon: Inbox },
+    { label: 'History', fullLabel: 'Resolution History', href: '/municipal/history', icon: History },
     { label: 'Escalations', fullLabel: 'Higher-Up Escalations', href: '/municipal/escalations', icon: AlertTriangle },
   ];
 

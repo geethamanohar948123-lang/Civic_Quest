@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import PhotoUploadSlot from '@/components/PhotoUploadSlot';
 import SlaCountdownTimer from '@/components/SlaCountdownTimer';
+import AiSeverityBadge from '@/components/AiSeverityBadge';
 import { 
   ArrowLeft, 
   MapPin, 
@@ -111,6 +112,14 @@ export default function MunicipalIssueDetailPage({ params }: { params: { id: str
         </div>
       ) : (
         <div className="space-y-6">
+          {/* AI Severity & Triage Assessment */}
+          <AiSeverityBadge
+            score={issue.aiSeverityScore}
+            label={issue.aiSeverity}
+            difficulty={issue.difficulty}
+            expanded
+          />
+
           {/* Ground Evidence Gallery */}
           <div className="space-y-3">
             <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400 font-mono">

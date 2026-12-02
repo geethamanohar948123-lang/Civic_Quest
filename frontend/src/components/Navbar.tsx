@@ -276,6 +276,13 @@ export default function Navbar() {
                       <span>Active Quests &amp; Proofs</span>
                       <ChevronRight className="h-4 w-4 text-sky-500" />
                     </Link>
+                    <Link
+                      href="/ngo/history"
+                      className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900/60 text-xs font-semibold text-slate-800 dark:text-slate-200"
+                    >
+                      <span>Verification History</span>
+                      <ChevronRight className="h-4 w-4 text-sky-500" />
+                    </Link>
                   </>
                 )}
 
@@ -293,6 +300,13 @@ export default function Navbar() {
                       className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-xs font-semibold text-amber-700 dark:text-amber-300"
                     >
                       <span>Verified Issues Inbox</span>
+                      <ChevronRight className="h-4 w-4 text-amber-500" />
+                    </Link>
+                    <Link
+                      href="/municipal/history"
+                      className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900/60 text-xs font-semibold text-slate-800 dark:text-slate-200"
+                    >
+                      <span>Resolution History</span>
                       <ChevronRight className="h-4 w-4 text-amber-500" />
                     </Link>
                   </>

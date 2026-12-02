@@ -9,7 +9,8 @@ import {
   Sparkles, 
   ShieldCheck, 
   Layers, 
-  Radio
+  Radio,
+  History
 } from 'lucide-react';
 
 export default function NgoPortalLayout({ children }: { children: React.ReactNode }) {
@@ -38,6 +39,7 @@ export default function NgoPortalLayout({ children }: { children: React.ReactNod
     { label: 'Console', fullLabel: 'NGO Operations Console', href: '/ngo/dashboard', icon: Layers },
     { label: 'Nearby Verify', fullLabel: 'Nearby Verification Queue', href: '/ngo/verify', icon: MapPin },
     { label: 'Quests & Proofs', fullLabel: 'Active Quests & Solved Proofs', href: '/ngo/quests', icon: Sparkles },
+    { label: 'History', fullLabel: 'Verification History', href: '/ngo/history', icon: History },
   ];
 
   return (

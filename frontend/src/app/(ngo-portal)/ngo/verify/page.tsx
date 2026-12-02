@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import PhotoUploadSlot from '@/components/PhotoUploadSlot';
 import SlaCountdownTimer from '@/components/SlaCountdownTimer';
+import AiSeverityBadge from '@/components/AiSeverityBadge';
 import { 
   MapPin, 
   ShieldCheck, 
@@ -123,9 +124,9 @@ export default function NgoVerifyPage() {
                 <span className="text-slate-400">Sector Distance:</span>
                 <span className="text-sky-400 font-mono font-bold">{selectedIssue.distanceMeters}m from your base</span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-slate-400">AI Screening:</span>
-                <span className="text-amber-400 font-semibold">{selectedIssue.aiSeverity}</span>
+              <div className="flex justify-between items-center">
+                <span className="text-slate-400">AI Severity Assessment:</span>
+                <AiSeverityBadge score={selectedIssue.aiSeverityScore} label={selectedIssue.aiSeverity} />
               </div>
               <div className="pt-2 border-t border-white/[0.06]">
                 <span className="text-slate-400 block font-semibold mb-1">Citizen Description:</span>
@@ -278,8 +279,9 @@ export default function NgoVerifyPage() {
             >
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div className="space-y-1">
-                  <div className="flex items-center space-x-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="text-xs font-mono font-bold text-sky-400">{issue.trackingCode}</span>
+                    <AiSeverityBadge score={issue.aiSeverityScore} label={issue.aiSeverity} />
                     <span className="text-xs text-slate-400">&bull; {issue.distanceMeters}m away from your base</span>
                     <span className="px-2 py-0.5 rounded bg-slate-800 text-[10px] text-slate-300 font-mono">
                       {issue.difficulty}

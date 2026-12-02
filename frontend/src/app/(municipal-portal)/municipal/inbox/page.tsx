@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import SlaCountdownTimer from '@/components/SlaCountdownTimer';
+import AiSeverityBadge from '@/components/AiSeverityBadge';
 import { Inbox, MapPin, ArrowRight, ShieldCheck } from 'lucide-react';
 import { getStoredIssues, CivicIssue } from '@/services/civicIssueStore';
 
@@ -55,8 +56,9 @@ export default function MunicipalInboxPage() {
             >
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div className="space-y-1.5">
-                  <div className="flex items-center space-x-2 text-xs">
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
                     <span className="font-mono text-amber-400 font-bold">{issue.trackingCode}</span>
+                    <AiSeverityBadge score={issue.aiSeverityScore} label={issue.aiSeverity} />
                     <span className="text-slate-500">&bull;</span>
                     <span className="text-sky-400 font-mono font-semibold">Verified on Ground by: {issue.verifierRef || 'Field NGO'}</span>
                     <span className="text-slate-500">&bull;</span>
