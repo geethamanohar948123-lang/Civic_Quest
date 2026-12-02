@@ -45,8 +45,11 @@ export interface EscalationRecord {
 
 const STORAGE_KEY = 'civicquest_real_issues_v3';
 const ESCALATIONS_KEY = 'civicquest_real_escalations_v3';
+const API_BASE =
+  (process.env.NEXT_PUBLIC_API_URL || 'https://civic-quest.onrender.com/api') + '/public/issues';
 
-// Get all real issues from localStorage (strictly starts empty, no fake data)
+let syncInFlight: Promise<CivicIssue[]> | null = null;
+
 export function getStoredIssues(): CivicIssue[] {
   if (typeof window === 'undefined') return [];
   try {
@@ -69,13 +72,70 @@ export function saveStoredIssues(issues: CivicIssue[]): void {
   }
 }
 
+/**
+ * Syncs issues from Render PostgreSQL so submissions on mobile appear on desktop/NGO/Municipal portals.
+ */
+export async function syncIssuesFromBackend(): Promise<CivicIssue[]> {
+  if (typeof window === 'undefined') return [];
+  if (syncInFlight) return syncInFlight;
+
+  syncInFlight = (async () => {
+    try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15000);
+      const res = await fetch(API_BASE, {
+        method: 'GET',
+        cache: 'no-store',
+        signal: controller.signal,
+      });
+      clearTimeout(timeout);
+
+      if (!res.ok) return getStoredIssues();
+      const remoteIssues = (await res.json()) as CivicIssue[];
+
+      // Merge: keep any brand-new local issues created in the last 30s not yet in remote
+      const localIssues = getStoredIssues();
+      const remoteIds = new Set(remoteIssues.map((r) => r.id));
+      const now = Date.now();
+      const pendingLocal = localIssues.filter((l) => {
+        if (remoteIds.has(l.id)) return false;
+        const ageMs = now - new Date(l.createdAt).getTime();
+        return ageMs < 30000;
+      });
+
+      const merged = [...pendingLocal, ...remoteIssues];
+      saveStoredIssues(merged);
+      return merged;
+    } catch {
+      return getStoredIssues();
+    } finally {
+      syncInFlight = null;
+    }
+  })();
+
+  return syncInFlight;
+}
+
+export async function fetchIssueByIdFromBackend(id: string): Promise<CivicIssue | undefined> {
+  const local = getIssueById(id);
+  try {
+    const res = await fetch(`${API_BASE}/${encodeURIComponent(id)}`, { cache: 'no-store' });
+    if (res.ok) {
+      return (await res.json()) as CivicIssue;
+    }
+  } catch {
+    // Fallback to local cache
+  }
+  return local;
+}
+
 export function getStoredEscalations(): EscalationRecord[] {
   if (typeof window === 'undefined') return [];
   try {
     const raw = localStorage.getItem(ESCALATIONS_KEY);
     if (!raw) return [];
     return JSON.parse(raw);
-  } catch (e) {
+  } catch {
     return [];
   }
 }
@@ -110,7 +170,7 @@ export function runAiTriageScreening(description: string): {
     return {
       severityLabel: 'Standard (3.8 / 10.0)',
       severityScore: 3.8,
-      difficulty: 'Tier 1 &bull; Solid Waste & Sanitation',
+      difficulty: 'Tier 1 • Solid Waste & Sanitation',
     };
   }
 
@@ -123,7 +183,7 @@ export function runAiTriageScreening(description: string): {
     return {
       severityLabel: 'Critical Hazard (8.9 / 10.0)',
       severityScore: 8.9,
-      difficulty: 'Tier 3 &bull; High Urgency Infrastructure',
+      difficulty: 'Tier 3 • High Urgency Infrastructure',
     };
   }
 
@@ -136,14 +196,14 @@ export function runAiTriageScreening(description: string): {
     return {
       severityLabel: 'Moderate Severity (6.4 / 10.0)',
       severityScore: 6.4,
-      difficulty: 'Tier 2 &bull; Municipal Works Required',
+      difficulty: 'Tier 2 • Municipal Works Required',
     };
   }
 
   return {
     severityLabel: 'Standard Review (5.2 / 10.0)',
     severityScore: 5.2,
-    difficulty: 'Tier 2 &bull; General Civic Works',
+    difficulty: 'Tier 2 • General Civic Works',
   };
 }
 
@@ -183,6 +243,16 @@ export function createNewIssue(params: {
 
   issues.unshift(newIssue);
   saveStoredIssues(issues);
+
+  // Sync to Render PostgreSQL in background for cross-device visibility
+  if (typeof window !== 'undefined') {
+    fetch(API_BASE, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(newIssue),
+    }).catch((err) => console.warn('Background issue sync failed:', err));
+  }
+
   return newIssue;
 }
 
@@ -228,6 +298,15 @@ export function recordNgoVerification(
 
   issues[index] = issue;
   saveStoredIssues(issues);
+
+  if (typeof window !== 'undefined') {
+    fetch(`${API_BASE}/${encodeURIComponent(issue.id)}/ngo-verify`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    }).catch((err) => console.warn('Background NGO verify sync failed:', err));
+  }
+
   return issue;
 }
 
@@ -252,6 +331,15 @@ export function recordNgoDirectSolve(
 
   issues[index] = issue;
   saveStoredIssues(issues);
+
+  if (typeof window !== 'undefined') {
+    fetch(`${API_BASE}/${encodeURIComponent(issue.id)}/ngo-solve`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    }).catch((err) => console.warn('Background NGO solve sync failed:', err));
+  }
+
   return issue;
 }
 
@@ -276,6 +364,15 @@ export function recordMunicipalSolve(
 
   issues[index] = issue;
   saveStoredIssues(issues);
+
+  if (typeof window !== 'undefined') {
+    fetch(`${API_BASE}/${encodeURIComponent(issue.id)}/municipal-solve`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    }).catch((err) => console.warn('Background municipal solve sync failed:', err));
+  }
+
   return issue;
 }
 

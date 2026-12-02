@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import { getSession, clearSession } from '@/services/authService';
+import { syncIssuesFromBackend } from '@/services/civicIssueStore';
 import { UserSession } from '@/types/user';
 import { useTheme } from '@/components/ThemeProvider';
 import { 
@@ -30,7 +31,15 @@ export default function Navbar() {
   useEffect(() => {
     setSessionState(getSession());
     setMobileMenuOpen(false);
+    syncIssuesFromBackend();
   }, [pathname]);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      syncIssuesFromBackend();
+    }, 10000);
+    return () => clearInterval(interval);
+  }, []);
 
   const handleLogout = () => {
     clearSession();

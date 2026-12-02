@@ -11,7 +11,7 @@ import {
   CheckCheck,
   AlertCircle
 } from 'lucide-react';
-import { getIssueById, recordMunicipalSolve, CivicIssue } from '@/services/civicIssueStore';
+import { fetchIssueByIdFromBackend, recordMunicipalSolve, CivicIssue } from '@/services/civicIssueStore';
 
 export default function MunicipalIssueDetailPage({ params }: { params: { id: string } }) {
   const [issue, setIssue] = useState<CivicIssue | null>(null);
@@ -21,9 +21,10 @@ export default function MunicipalIssueDetailPage({ params }: { params: { id: str
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const found = getIssueById(params.id);
-    setIssue(found || null);
-    setLoading(false);
+    fetchIssueByIdFromBackend(params.id).then((found) => {
+      setIssue(found || null);
+      setLoading(false);
+    });
   }, [params.id]);
 
   const handleCompleteSolve = (e: React.FormEvent) => {
