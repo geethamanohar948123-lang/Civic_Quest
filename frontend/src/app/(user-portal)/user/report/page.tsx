@@ -30,19 +30,17 @@ export default function UserReportPage() {
     }
 
     setSubmitting(true);
-    setTimeout(() => {
-      const issue = createNewIssue({
-        address: photoData.extractedAddress,
-        description: description,
-        photoUrl: photoData.photoUrl,
-        latitude: photoData.latitude,
-        longitude: photoData.longitude,
-        timestamp: photoData.timestamp,
-      });
+    const issue = createNewIssue({
+      address: photoData.extractedAddress,
+      description: description,
+      photoUrl: photoData.photoUrl,
+      latitude: photoData.latitude,
+      longitude: photoData.longitude,
+      timestamp: photoData.timestamp,
+    });
 
-      setSubmitting(false);
-      setSubmittedCode(issue.trackingCode);
-    }, 1000);
+    setSubmitting(false);
+    setSubmittedCode(issue.trackingCode);
   };
 
   return (

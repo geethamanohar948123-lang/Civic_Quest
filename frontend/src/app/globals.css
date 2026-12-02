@@ -16,6 +16,72 @@ body {
     radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.06) 0px, transparent 50%),
     radial-gradient(at 50% 100%, rgba(245, 158, 11, 0.05) 0px, transparent 50%);
   background-attachment: fixed;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Light Mode Theme Overrides */
+html.light body {
+  background-color: #F1F5F9;
+  color: #0F172A;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(14, 165, 233, 0.10) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.09) 0px, transparent 50%),
+    radial-gradient(at 50% 100%, rgba(245, 158, 11, 0.07) 0px, transparent 50%);
+}
+
+html.light .glass-panel {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+}
+
+html.light .glass-panel-hover:hover {
+  border-color: rgba(15, 23, 42, 0.20);
+  box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.14);
+}
+
+html.light h1,
+html.light h2,
+html.light h3,
+html.light h4 {
+  color: #0F172A;
+}
+
+html.light .text-slate-300 {
+  color: #334155;
+}
+
+html.light .text-slate-400 {
+  color: #475569;
+}
+
+html.light .text-slate-500 {
+  color: #64748B;
+}
+
+html.light .bg-slate-950\/80,
+html.light .bg-slate-950\/70,
+html.light .bg-slate-950\/60,
+html.light .bg-slate-900\/40,
+html.light .bg-slate-900\/50,
+html.light .bg-slate-900\/60,
+html.light .bg-slate-900\/90 {
+  background-color: rgba(248, 250, 252, 0.92);
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+html.light .bg-slate-800 {
+  background-color: #E2E8F0;
+  color: #1E293B;
+}
+
+html.light .border-white\/\[0\.08\],
+html.light .border-white\/\[0\.06\] {
+  border-color: rgba(15, 23, 42, 0.10);
+}
+
+html.light .text-white:not([class*="bg-emerald-6"]):not([class*="bg-sky-6"]):not([class*="bg-amber-6"]):not([class*="bg-teal-6"]):not([class*="bg-gradient-"]):not([class*="bg-black"]) {
+  color: #0F172A;
 }
 
 /* Custom Sleek Scrollbar */
@@ -26,9 +92,15 @@ body {
 ::-webkit-scrollbar-track {
   background: #060B16;
 }
+html.light ::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
 ::-webkit-scrollbar-thumb {
   background: #1E293B;
   border-radius: 9999px;
+}
+html.light ::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #334155;

@@ -42,7 +42,7 @@ export default function MunicipalPortalLayout({ children }: { children: React.Re
   return (
     <div className="min-h-[calc(100vh-4rem)] flex flex-col md:flex-row w-full max-w-full">
       {/* Mobile Top Navigation Strip */}
-      <div className="md:hidden border-b border-white/[0.08] bg-[#060B16] px-3 py-2 sticky top-16 z-40 overflow-x-auto scrollbar-none">
+      <div className="md:hidden border-b border-slate-200 dark:border-white/[0.08] bg-white/95 dark:bg-[#060B16] px-3 py-2 sticky top-16 z-40 overflow-x-auto scrollbar-none">
         <div className="flex items-center space-x-2 min-w-max">
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -54,7 +54,7 @@ export default function MunicipalPortalLayout({ children }: { children: React.Re
                 className={`flex items-center space-x-1.5 px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
                   active
                     ? 'bg-amber-600 text-white shadow-md shadow-amber-600/30'
-                    : 'text-slate-400 hover:text-white bg-slate-900/60 border border-white/[0.06]'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-900/60 border border-slate-200 dark:border-white/[0.06]'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5 shrink-0" />
@@ -66,7 +66,7 @@ export default function MunicipalPortalLayout({ children }: { children: React.Re
       </div>
 
       {/* Desktop Municipal Sidebar */}
-      <aside className="hidden md:block w-64 border-r border-white/[0.08] bg-[#060B16]/80 p-5 space-y-6 shrink-0">
+      <aside className="hidden md:block w-64 border-r border-slate-200 dark:border-white/[0.08] bg-white/70 dark:bg-[#060B16]/80 p-5 space-y-6 shrink-0">
         <div className="p-4 rounded-2xl border border-amber-500/20 bg-amber-500/[0.06] space-y-2">
           <div className="flex items-center space-x-2 text-amber-400">
             <ShieldCheck className="h-4 w-4" />

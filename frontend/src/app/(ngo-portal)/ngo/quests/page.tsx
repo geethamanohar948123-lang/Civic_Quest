@@ -25,14 +25,12 @@ export default function NgoQuestsPage() {
 
   const handleSolvedUpload = (data: any) => {
     if (!selectedQuestForSolve) return;
-    setTimeout(() => {
-      recordNgoDirectSolve(selectedQuestForSolve.id, {
-        solvedPhotoUrl: data.photoUrl,
-        remarks: 'Fixed directly on ground by NGO field response team.',
-      });
-      setSolveSuccess(true);
-      loadData();
-    }, 1000);
+    recordNgoDirectSolve(selectedQuestForSolve.id, {
+      solvedPhotoUrl: data.photoUrl,
+      remarks: 'Fixed directly on ground by NGO field response team.',
+    });
+    setSolveSuccess(true);
+    loadData();
   };
 
   return (
